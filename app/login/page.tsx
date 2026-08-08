@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LoginForm from "./LoginForm";
 
 export default function LoginPage() {
   return (
@@ -9,12 +10,7 @@ export default function LoginPage() {
         <div className="loginPayoff">Organizza. Semplifica. Costruisci.</div>
         <h1>Bentornata.</h1>
         <p>Accedi al tuo spazio di lavoro.</p>
-        <form className="loginForm">
-          <label>Email<input type="email" placeholder="nome@azienda.it" /></label>
-          <label>Password<input type="password" placeholder="••••••••" /></label>
-          <div className="loginMeta"><label className="remember"><input type="checkbox" /> Ricordami</label><a href="#">Password dimenticata?</a></div>
-          <Link className="loginButton" href="/">Accedi</Link>
-        </form>
+        <LoginForm />
         <small className="loginFooter">JulietteSystem · Workspace per professionisti</small>
       </section>
       <aside className="loginVisual">

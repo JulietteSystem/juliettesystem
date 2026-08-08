@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { useEffect, useMemo, useState } from "react";
+import { logout } from "@/lib/auth/actions";
 
 const nav = [
   ["workspace", "⌂", "Workspace", "/workspace"],
@@ -83,6 +84,9 @@ export default function AppChrome({ active, children }: { active: string; childr
 
         <div className="sidebarBottom">
           <Link className={`navItem ${active === "impostazioni" ? "active" : ""}`} href="/workspace"><span>⚙</span> Impostazioni</Link>
+          <form action={logout}>
+            <button type="submit" className="navItem logoutButton"><span>↗</span> Esci</button>
+          </form>
           <Link className="profileMini" href="/team/giulia-nicolini">
             <div className="avatar">GN</div>
             <div><strong>Giulia</strong><small>Amministratore</small></div>
