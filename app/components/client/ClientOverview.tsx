@@ -1,8 +1,8 @@
 import Link from "next/link";
-import type { Client } from "../../data/clients";
+import type { ClientDetail } from "@/lib/db/types";
 
 type ClientOverviewProps = {
-  client: Client;
+  client: ClientDetail;
 };
 
 export default function ClientOverview({ client }: ClientOverviewProps) {

@@ -1,7 +1,7 @@
-import type { Client } from "../../data/clients";
+import type { ClientDetail } from "@/lib/db/types";
 
 type ClientKpiCardsProps = {
-  kpis: Client["kpis"];
+  kpis: ClientDetail["kpis"];
 };
 
 const kpiItems = [

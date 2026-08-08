@@ -1,14 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import type { Client } from "../../data/clients";
+import type { ClientDetail } from "@/lib/db/types";
 import ClientHeader from "./ClientHeader";
 import ClientKpiCards from "./ClientKpiCards";
 import ClientTabContent from "./ClientTabContent";
 import ClientTabs, { type ClientTab } from "./ClientTabs";
 
 type ClientDetailViewProps = {
-  client: Client;
+  client: ClientDetail;
 };
 
 export default function ClientDetailView({ client }: ClientDetailViewProps) {

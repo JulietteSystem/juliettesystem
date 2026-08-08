@@ -1,8 +1,9 @@
-import type { Client } from "../../data/clients";
-import { getInitials } from "../../data/clients";
+import type { ClientDetail } from "@/lib/db/types";
+import { getInitials } from "@/lib/db/format";
+import EditClientButton from "../forms/EditClientButton";
 
 type ClientHeaderProps = {
-  client: Client;
+  client: ClientDetail;
 };
 
 export default function ClientHeader({ client }: ClientHeaderProps) {
@@ -21,9 +22,7 @@ export default function ClientHeader({ client }: ClientHeaderProps) {
           </div>
         </div>
       </div>
-      <button type="button" className="softButton">
-        Modifica cliente
-      </button>
+      <EditClientButton client={client} />
     </div>
   );
 }

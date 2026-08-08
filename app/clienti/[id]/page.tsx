@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import AppChrome from "../../components/AppChrome";
+import AppShell from "../../components/AppShell";
 import ClientDetailView from "../../components/client/ClientDetailView";
-import { getAllClientIds, getClientById } from "../../data/clients";
+import { getAllClientSlugs, getClientDetailBySlug } from "@/lib/db/queries";
 
-export function generateStaticParams() {
-  return getAllClientIds().map((id) => ({ id }));
+export async function generateStaticParams() {
+  const slugs = await getAllClientSlugs();
+  return slugs.map((id) => ({ id }));
 }
 
 export default async function ClientDetailPage({
@@ -14,14 +15,14 @@ export default async function ClientDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const client = getClientById(id);
+  const client = await getClientDetailBySlug(id);
 
   if (!client) {
     notFound();
   }
 
   return (
-    <AppChrome active="clienti">
+    <AppShell active="clienti">
       <div className="page clientDetailPage">
         <div className="projectBreadcrumb">
           <Link href="/clienti">Clienti</Link>
@@ -30,6 +31,6 @@ export default async function ClientDetailPage({
         </div>
         <ClientDetailView client={client} />
       </div>
-    </AppChrome>
+    </AppShell>
   );
 }

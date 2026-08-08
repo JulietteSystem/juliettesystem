@@ -11,17 +11,20 @@
 cp .env.local.example .env.local
 ```
 
-Fill in `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+Fill in:
 
-## 3. Apply database schema
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 
-Open **SQL Editor** in the Supabase dashboard and run the contents of:
+## 3. Apply database migrations (in order)
 
-```
-supabase/migrations/001_initial_schema.sql
-```
+Open **SQL Editor** in the Supabase dashboard and run:
 
-Or, with the [Supabase CLI](https://supabase.com/docs/guides/cli):
+1. `supabase/migrations/001_initial_schema.sql`
+2. `supabase/migrations/002_extended_schema.sql`
+3. `supabase/migrations/003_demo_seed.sql`
+
+Or with the [Supabase CLI](https://supabase.com/docs/guides/cli):
 
 ```bash
 supabase link --project-ref <your-project-ref>
@@ -32,7 +35,17 @@ supabase db push
 
 In Supabase Dashboard → **Authentication → Users → Add user**, create a user with email/password.
 
-## 5. Run the app
+## 5. Seed demo data
+
+In SQL Editor (while logged in as that user, or passing the UUID explicitly):
+
+```sql
+select public.seed_demo_data('<your-auth-user-uuid>');
+```
+
+This populates clients, projects, activities, documents, calendar events, estimates, materials and team roster with the same names visible in the approved UI.
+
+## 6. Run the app
 
 ```bash
 npm run dev
@@ -50,15 +63,23 @@ npm run dev
 | Server client | `lib/supabase/server.ts` | Server Actions, RSC, Route Handlers |
 | Middleware | `lib/supabase/middleware.ts` | Session refresh |
 | Auth actions | `lib/auth/actions.ts` | Login, logout, session helpers |
-| Data queries | `lib/db/queries.ts` | Typed Supabase queries (ready for pages) |
+| Data queries | `lib/db/queries.ts` | Typed Supabase reads with demo fallback |
+| Data actions | `lib/db/actions.ts` | Create/update via Server Actions |
 | Route protection | `middleware.ts` | Redirects unauthenticated users to `/login` |
 
 ## Database tables
 
 - **profiles** — user profile (auto-created on signup)
-- **clients** — clienti per utente
+- **clients** — clienti per workspace
 - **projects** — progetti collegati a clienti
-- **activities** — attività con scadenze
-- **documents** — documenti collegati a progetti/clienti
+- **project_members** — team e inviti per progetto
+- **activities** — attività/task con scadenze
+- **documents** — metadati documenti
+- **calendar_events** — eventi calendario
+- **materials** — materiali di progetto
+- **estimates** / **estimate_items** — preventivi
+- **project_timeline_events** — cronologia cliente/progetto
 
-All tables use Row Level Security: each user sees only their own data.
+All tables use Row Level Security. The anon key is used in browser and server; never expose the service role key client-side.
+
+Without env vars configured, the app falls back to static demo data so local UI development still works.

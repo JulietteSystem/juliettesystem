@@ -1,10 +1,14 @@
 import Link from "next/link";
-import AppChrome from "../components/AppChrome";
-import { clients, getInitials } from "../data/clients";
+import AppShell from "../components/AppShell";
+import NewClientButton from "../components/forms/NewClientButton";
+import { getClientsList } from "@/lib/db/queries";
+import { getInitials } from "@/lib/db/format";
 
-export default function Page() {
+export default async function Page() {
+  const clients = await getClientsList();
+
   return (
-    <AppChrome active="clienti">
+    <AppShell active="clienti">
       <div className="page genericPage">
         <div className="pageTitleRow">
           <div>
@@ -12,13 +16,11 @@ export default function Page() {
             <h1>Persone, progetti, storia.</h1>
             <p>Ogni contatto è collegato a ciò che conta davvero.</p>
           </div>
-          <button type="button" className="primaryButton">
-            ＋ Nuovo cliente
-          </button>
+          <NewClientButton />
         </div>
         <div className="clientGrid">
           {clients.map((client) => (
-            <Link href={`/clienti/${client.id}`} className="clientCard" key={client.id}>
+            <Link href={`/clienti/${client.slug}`} className="clientCard" key={client.slug}>
               <div className="clientAvatar">{getInitials(client.name)}</div>
               <h2>{client.name}</h2>
               <p>{client.city}</p>
@@ -32,6 +34,6 @@ export default function Page() {
           ))}
         </div>
       </div>
-    </AppChrome>
+    </AppShell>
   );
 }

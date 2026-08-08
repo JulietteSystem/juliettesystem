@@ -1,10 +1,10 @@
 import Link from "next/link";
-import type { Client } from "../../data/clients";
+import type { ClientDetail } from "@/lib/db/types";
 import ClientOverview from "./ClientOverview";
 import type { ClientTab } from "./ClientTabs";
 
 type ClientTabContentProps = {
-  client: Client;
+  client: ClientDetail;
   activeTab: ClientTab;
 };
 
